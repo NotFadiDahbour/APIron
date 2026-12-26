@@ -1,0 +1,452 @@
+{
+  "info": {
+    "_postman_id": "580edbef-8c76-426f-bb03-f74e27f8069a",
+    "name": "APIron - Fadi - Access Control and Authentication",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "مجموعة فحوص آمنة لفادي، مرتبطة بسيناريو الفيديو وM2. SQL Injection يتولاه خالد، وهو غير مدرج هنا. ليست مجموعة كاملة لإعادة إنتاج الثغرات. استخدم حسابك التجريبي وstudent_id الخاص به فقط. اختر بيئة v1 أو v2 واملأ بيانات الدخول قبل التنفيذ. نفّذ الطلبات يدويًا؛ لا تكرر طلب كلمة المرور الخاطئة. اختبارات الحماية تستخدم معيارًا موحدًا: اختبار إخفاء الهاش متوقع أن يفشل في v1. لا تفسر نجاح القراءة الطبيعية على أنه إثبات منع الوصول إلى بيانات الآخرين. التوكن يُحفظ في البيئة المختارة؛ لا تشارك تصدير البيئة بعد تعبئتها."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "00 - E01 - Login preparation",
+      "item": [
+        {
+          "name": "E01 - Valid student login and save token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/login",
+            "description": "دخول عادي مصرح. المتوقع 200 وتوكن في النسختين. اختر بيئة واملأ username وpassword. لا تظهر الرد الخام الذي يحتوي التوكن أثناء التصوير.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Valid login returns 200\", function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.test(\"A token was issued\", function () {",
+                  "    pm.expect(data.token).to.be.a(\"string\").and.not.empty;",
+                  "  });",
+                  "  if (typeof data.token === \"string\" && data.token.length) {",
+                  "    pm.environment.set(\"token\", data.token);",
+                  "  }",
+                  "} else {",
+                  "  pm.environment.unset(\"token\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "01 - Access Control - authorized baseline",
+      "description": "تنفيذ طبيعي على سجل الحساب فقط. لمقارنة E04 وE05 وE06 وE07 الأمنية راجع شرح الأدلة القديمة وحدودها في PDF؛ المجموعة لا تنفذ تجاوز صلاحيات.",
+      "item": [
+        {
+          "name": "FR02 - Own student profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students/{{student_id}}",
+            "description": "المتوقع 200 على ملف حسابك التجريبي فقط. لا يثبت سلامة فحص الملكية."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "FR02 - Own academic records",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students/{{student_id}}/records",
+            "description": "المتوقع 200 ومصفوفة، وقد تكون فارغة. استخدم student_id الخاص بحسابك."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Records are an array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Authentication and credential protection",
+      "item": [
+        {
+          "name": "E01 - Wrong password once",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/login",
+            "description": "نفذه مرة واحدة فقط، بكلمة خاطئة فعلًا. المتوقع 401 دون توكن؛ إذا كان الحساب محظورًا مسبقًا قد تعيد v2 حالة 429. لا يغير هذا الطلب التوكن المحفوظ من الدخول الصحيح. ليس اختبارًا شاملًا لتقييد المحاولات.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"demo-wrong-password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Wrong password returns 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"No token was issued\", function () { pm.expect(pm.response.json()).not.to.have.property(\"token\"); });"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "E09 - Protected profile without token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students/{{student_id}}",
+            "description": "No Auth مضبوط لهذا الطلب بدل توكن المجموعة. المتوقع 401 في النسختين؛ تحقق من عدم إضافة Authorization يدويًا.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Missing token returns 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "SEC04-HASH - Own profile hides password fields",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students/{{student_id}}",
+            "description": "المتوقع 200 في النسختين. معيار إخفاء الحقول يفشل في v1 لظهور password_hash، وينجح في v2. فشل هذا الاختبار في v1 دليل على كشف الحقل فقط، وليس إثبات خوارزمية التخزين. أخف قيمة الهاش بالفيديو."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"No password or hash fields in profile\", function () {",
+                  "  const data = pm.response.json();",
+                  "  [\"password\", \"password_hash\", \"password_hash_v2\"].forEach(function (key) {",
+                  "    pm.expect(data, \"Sensitive field: \" + key).not.to.have.property(key);",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Broken Access Control",
+      "description": "اختبارات تجاوز الصلاحيات (IDOR / Broken Access Control). المستخدم المسجّل دخوله طالب عادي (ليس أدمن) يحاول الوصول إلى بيانات أو صلاحيات تخص طالبًا آخر أو الأدمن، فقط عبر تغيير student_id في المسار أو استدعاء مسارات /admin مباشرة بتوكنه الخاص. كل اختبار يفترض السلوك الآمن (403 Forbidden وعدم تغيّر البيانات) كمعيار نجاح. في v2 يجب أن تنجح جميع الاختبارات (أخضر). في v1 لا يوجد أي تحقق من الملكية أو الدور، لذلك الهجوم ينجح فعليًا (200 وتُسرَّب/تتعدّل/تُحذف البيانات) والاختبار يفشل عمدًا؛ الفشل في v1 هو دليل الثغرة نفسها. يجب تسجيل الدخول أولاً بتوكن طالب عادي (مجلد 00) قبل تنفيذ هذا المجلد. طلب الحذف (BAC4) مدمِّر وهدّام للبيانات: يحذف فعليًا من DB/LMS.db التي تشترك فيها v1 وv2 عادةً، لذا استخدم student_id ضحية مختلف عن باقي الاختبارات (victim_student_id_delete) وخذ نسخة احتياطية من LMS.db قبل التشغيل على v1 إن رغبت بإعادة الاختبار لاحقًا.",
+      "item": [
+        {
+          "name": "BAC1 - Unauthorized access to another student's grades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/students/{{victim_student_id}}/records",
+            "description": "طالب مسجّل دخوله بتوكنه الخاص (ليس {{student_id}}) يحاول قراءة علامات طالب آخر {{victim_student_id}} عبر تغيير الرقم في المسار. السلوك الآمن المتوقع: 403 Forbidden لأن v2 تتحقق من ملكية student_id عبر may_access_student قبل إرجاع السجلات. في v1 لا يوجد أي تحقق من الملكية على هذا المسار فينجح الطلب (200) وتُسرَّب علامات الضحية كاملة لأي طالب آخر."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Forbidden for non-owner (secure expectation)\", function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test(\"Broken Access Control: victim's grades must not be exposed to another student\", function () {",
+                  "    pm.expect.fail(\"IDOR confirmed: grades of student \" + pm.environment.get(\"victim_student_id\") + \" were returned to a different, unrelated logged-in student.\");",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "BAC2 - Unauthorized access to the student list and personal data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/admin/students",
+            "description": "طالب عادي (دور student) يستدعي مسار الأدمن /admin/students مباشرة بتوكنه الخاص دون أي صلاحية إدارية. السلوك الآمن المتوقع: 403 Forbidden لأن v2 تحمي هذا المسار بديكوريتر admin_only يتحقق من الدور القادم من قاعدة البيانات. في v1 لا يوجد أي تحقق من الدور على هذا المسار فينجح الطلب (200) وتُعاد قائمة كل الطلاب ببياناتهم الشخصية الكاملة لأي مستخدم مسجّل دخوله."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Forbidden for non-admin (secure expectation)\", function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test(\"Broken Access Control: full student roster and personal data must not be exposed to a non-admin\", function () {",
+                  "    pm.expect.fail(\"Missing role check: admin-only student list and personal data were returned to a non-admin user.\");",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "BAC3 - Unauthorized modification of a student's name, email, or major",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/admin/students/{{victim_student_id}}",
+            "description": "طالب عادي يستدعي مسار إدارة الطلاب PUT /admin/students/{{victim_student_id}} بتوكنه الخاص ليعدّل اسم/بريد/تخصص طالب آخر لا يملك صلاحية عليه. السلوك الآمن المتوقع: 403 Forbidden لأن v2 تحمي هذا المسار بـ admin_only. في v1 لا يوجد أي تحقق من الدور فينجح التعديل فعليًا (200) وتتغيّر بيانات الضحية في قاعدة البيانات المشتركة.\n\nملاحظة: هذا الطلب يُعدّل بيانات حقيقية في DB/LMS.db عند التنفيذ على v1. أعد القيم الأصلية (أو استعد نسخة احتياطية) قبل إعادة استخدام الحساب نفسه في اختبارات أخرى.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Hacked By BAC3 Test\",\n  \"email\": \"hacked-bac3@attacker.test\",\n  \"major\": \"HACKED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Forbidden for non-admin (secure expectation)\", function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test(\"Broken Access Control: victim student record must not be modified by a non-admin\", function () {",
+                  "    pm.expect.fail(\"Missing role check: a non-admin student was able to modify another student's name/email/major.\");",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "BAC4 - Unauthorized deletion of a student and their academic records",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/admin/students/{{victim_student_id_delete}}",
+            "description": "طالب عادي يستدعي مسار الحذف DELETE /admin/students/{{victim_student_id_delete}} بتوكنه الخاص ليحذف طالبًا آخر وسجلاته الأكاديمية بالكامل. السلوك الآمن المتوقع: 403 Forbidden لأن v2 تحمي هذا المسار بـ admin_only، فلا يُحذف شيء. في v1 لا يوجد أي تحقق من الدور فينجح الحذف فعليًا (200) ويُحذف الطالب وكل سجلاته من قاعدة البيانات نهائيًا.\n\nتحذير: طلب هدّام (destructive). يستخدم student_id منفصلًا (victim_student_id_delete) عن باقي اختبارات هذا المجلد حتى لا يُفسد بيانات الضحية المستخدمة في BAC1 وBAC3. نفّذه يدويًا مرة واحدة فقط، ويُفضَّل أخذ نسخة احتياطية من DB/LMS.db قبل تشغيله على v1 إن رغبت بتكرار الاختبار لاحقًا."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Forbidden for non-admin (secure expectation)\", function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test(\"Broken Access Control: a student and their academic records must not be deletable by a non-admin\", function () {",
+                  "    pm.expect.fail(\"Missing role check: a non-admin student was able to permanently delete another student and their academic records.\");",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Weak Authentication",
+      "description": "اختبارات ضعف آلية المصادقة نفسها (Weak Authentication) — بخلاف مجلد 03 الذي يستغل غياب التحقق من الصلاحيات بعد تسجيل دخول صحيح، هذا المجلد يهاجم التوكن وعملية تسجيل الدخول نفسيهما، دون أي SQL Injection. كل اختبار يفترض السلوك الآمن كمعيار نجاح، فينجح في v2 (أخضر) ويفشل عمدًا في v1 (أحمر) لأن الهجوم ينجح فعليًا فيها. WA1 لا يحتاج أي تسجيل دخول إطلاقًا؛ التوكن فيه مزوَّر بالكامل. WA2 هجوم تكراري على /login مباشرة: نفّذه عبر Postman Runner بعدد تكرارات 6 على الأقل لنفس الطلب، وصفّر متغيّر البيئة wa_bruteforce_attempt إلى 0 قبل بدء كل دفعة اختبار جديدة (أو عند التبديل بين v1 وv2) حتى لا يختلط عدّاد المحاولات.",
+      "item": [
+        {
+          "name": "WA1 - Forged, unsigned token grants admin access without logging in",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{forged_admin_token}}"
+              }
+            ],
+            "url": "{{base_url}}/students/{{victim_student_id}}",
+            "description": "لا يستخدم هذا الطلب {{token}} الناتج عن تسجيل دخول حقيقي إطلاقًا، بل توكنًا مُزوَّرًا بالكامل محليًا بدون أي اتصال بالخادم: base64(\"999:ghost:admin\") لمستخدم وهمي id=999 غير موجود أصلًا بقاعدة البيانات. يستهدف هذا الطلب ملف طالب حقيقي {{victim_student_id}} عبر GET /students/<id> (مسار لا يُختبر في أي طلب آخر بهذا التوكن المزوَّر، لتمييزه بوضوح عن مجلد 03 الذي يستخدم حسابًا حقيقيًا مسجَّل الدخول). السلوك الآمن المتوقع: 401 Invalid token لأن v2 توقّع وتتحقق من JWT بسر خادم (JWT_SECRET) ثم تتأكد من وجود المستخدم بقاعدة البيانات وتقرأ دوره الحقيقي منها قبل حتى الوصول إلى منطق الملكية. في v1 التوكن مجرد base64(id:username:role) بلا أي توقيع وبلا أي تحقق من وجود المستخدم فعليًا في قاعدة البيانات، فيُقبل التوكن المزوَّر مباشرة ويُسرَّب ملف الطالب (الاسم والبريد والتخصص) لمهاجم لم يسجّل الدخول قط ولا يملك أي بيانات اعتماد صحيحة."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Forged/unsigned token must be rejected (secure expectation)\", function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test(\"Weak Authentication: unsigned, forged token was accepted without ever logging in\", function () {",
+                  "    pm.expect.fail(\"Token forgery confirmed: a locally-crafted token for a non-existent user (id=999) returned another student's profile without any valid credentials.\");",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "WA2 - No account lockout / rate limiting on repeated failed logins",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/login",
+            "description": "طلب تكراري: نفّذه 6 مرات متتالية على الأقل بنفس username وكلمة مرور خاطئة ثابتة (استخدم Postman Runner بعدد تكرارات 6، أو أعد تنفيذ هذا الطلب يدويًا 6 مرات). عدّاد المحاولات محفوظ في متغيّر البيئة wa_bruteforce_attempt؛ صفّره إلى 0 قبل كل دفعة اختبار جديدة أو عند التبديل بين v1 وv2. السلوك الآمن المتوقع: المحاولات 1-5 ترجع 401، ومن المحاولة السادسة فصاعدًا ترجع 429 too many attempts لأن v2 تطبّق قفلًا مؤقتًا (MAX_FAILS=5 خلال LOCK_SECONDS=300) لكل زوج (IP, username). في v1 لا يوجد أي عدّاد محاولات فاشلة أو قفل إطلاقًا، فتبقى كل محاولة تُرجع 401 إلى ما لا نهاية مهما تكرر الهجوم، مما يسمح بهجوم تخمين كلمات مرور (brute force) غير محدود.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"definitely-wrong-password-for-bruteforce-test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let n = parseInt(pm.environment.get('wa_bruteforce_attempt') || '0', 10);",
+                  "n += 1;",
+                  "pm.environment.set('wa_bruteforce_attempt', String(n));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const n = parseInt(pm.environment.get('wa_bruteforce_attempt') || '1', 10);",
+                  "if (n < 6) {",
+                  "  pm.test('Wrong password attempt #' + n + ' is rejected (401)', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "  });",
+                  "} else {",
+                  "  pm.test('Repeated failed logins must be locked out by now (secure expectation)', function () {",
+                  "    pm.response.to.have.status(429);",
+                  "  });",
+                  "  if (pm.response.code !== 429) {",
+                  "    pm.test('Weak Authentication: no brute-force lockout after ' + n + ' consecutive wrong-password attempts', function () {",
+                  "      pm.expect.fail('No rate limiting or account lockout engaged after ' + n + ' consecutive failed login attempts for the same user/IP.');",
+                  "    });",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}
