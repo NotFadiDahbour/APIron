@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="758" viewBox="0 0 1400 758" role="img" aria-labelledby="title description" font-family="Arial, sans-serif">
+<title id="title">Process and data flow</title>
+<desc id="description">One flow checks login input, reads the user account, checks the password hash and issues an expiring JWT. A separate flow verifies the Bearer JWT, reads the role, applies permissions, accesses SQLite and returns JSON.</desc>
+<defs><marker id="slate-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 8,4 0,8" fill="#465b70"/></marker><marker id="slate-start" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="8,0 0,4 8,8" fill="#465b70"/></marker><marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 8,4 0,8" fill="#17675f"/></marker><marker id="green-start" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="8,0 0,4 8,8" fill="#17675f"/></marker></defs>
+<rect x="0" y="0" width="1400" height="758" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="48" y="48" fill="#244b69" font-size="16" font-weight="700" text-anchor="start">APIRON M2  /  FIGURE 2</text>
+<text x="48" y="90" fill="#213248" font-size="36" font-weight="700" text-anchor="start">Process and data flow</text>
+<text x="48" y="119" fill="#465b70" font-size="19" font-weight="400" text-anchor="start">V2 login and student record requests</text>
+<polyline points="48,141 1352,141" fill="none" stroke="#c1ccd6" stroke-width="1" stroke-linejoin="round"/>
+<text x="48" y="182" fill="#244b69" font-size="16" font-weight="600" text-anchor="start">LOGIN FLOW</text>
+<text x="48" y="462" fill="#244b69" font-size="16" font-weight="600" text-anchor="start">PROTECTED REQUEST FLOW</text>
+<polyline points="294,257 352,257" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)"/>
+<polyline points="616,257 678,257" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)"/>
+<polyline points="991,257 1053,257" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)"/>
+<polyline points="294,536 352,536" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)"/>
+<polyline points="616,536 678,536" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)"/>
+<polyline points="991,536 1053,536" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)"/>
+<polyline points="828,319 828,366" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<polyline points="828,450 828,480" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<polyline points="494,480 494,408 678,408" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<text x="570" y="395" fill="#465b70" font-size="16" font-weight="600" text-anchor="middle">Role lookup</text>
+<text x="848" y="348" fill="#465b70" font-size="16" font-weight="600" text-anchor="start">Account read</text>
+<text x="848" y="470" fill="#465b70" font-size="16" font-weight="600" text-anchor="start">Read / write</text>
+<rect x="48" y="201" width="246" height="118" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="66" y="234" fill="#213248" font-size="23" font-weight="700" text-anchor="start">1. Login request</text>
+<text x="66" y="262" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">POST /login</text>
+<text x="66" y="287" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Username and password</text>
+<rect x="352" y="201" width="264" height="118" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="370" y="234" fill="#213248" font-size="23" font-weight="700" text-anchor="start">2. Check input</text>
+<text x="370" y="262" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Validate fields</text>
+<text x="370" y="287" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Check the attempt limit</text>
+<rect x="678" y="201" width="313" height="118" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="696" y="234" fill="#213248" font-size="23" font-weight="700" text-anchor="start">3. Verify account</text>
+<text x="696" y="262" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Find the user in SQLite</text>
+<text x="696" y="287" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Compare with password hash</text>
+<rect x="1053" y="201" width="299" height="118" rx="10" fill="#eaf5f1" stroke="#a4c6bc" stroke-width="1.6"/>
+<text x="1071" y="234" fill="#17675f" font-size="23" font-weight="700" text-anchor="start">4. Login response</text>
+<text x="1071" y="262" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">200 · signed JWT and role</text>
+<text x="1071" y="287" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">400, 401 or 429 on rejection</text>
+<rect x="678" y="366" width="313" height="84" rx="10" fill="#f5f7fa" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="696" y="399" fill="#213248" font-size="23" font-weight="700" text-anchor="start">SQLite data store</text>
+<text x="696" y="427" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Users, students and records</text>
+<rect x="48" y="480" width="246" height="146" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="66" y="513" fill="#213248" font-size="23" font-weight="700" text-anchor="start">1. API request</text>
+<text x="66" y="541" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Bearer JWT</text>
+<text x="66" y="566" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Student ID, search text</text>
+<text x="66" y="591" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">or update fields</text>
+<rect x="352" y="480" width="264" height="146" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="370" y="513" fill="#213248" font-size="23" font-weight="700" text-anchor="start">2. Check access</text>
+<text x="370" y="541" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Verify JWT and expiry</text>
+<text x="370" y="566" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Read role from SQLite</text>
+<text x="370" y="591" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Check role or ownership</text>
+<rect x="678" y="480" width="313" height="146" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="696" y="513" fill="#213248" font-size="23" font-weight="700" text-anchor="start">3. Run operation</text>
+<text x="696" y="541" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Get profile or records</text>
+<text x="696" y="566" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Search matching students</text>
+<text x="696" y="591" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Admin list, edit or delete</text>
+<rect x="1053" y="480" width="299" height="146" rx="10" fill="#eaf5f1" stroke="#a4c6bc" stroke-width="1.6"/>
+<text x="1071" y="513" fill="#17675f" font-size="23" font-weight="700" text-anchor="start">4. JSON response</text>
+<text x="1071" y="541" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">200 · data or confirmation</text>
+<text x="1071" y="566" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">401 / 403 · access denied</text>
+<text x="1071" y="591" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">400 / 404 · invalid or missing</text>
+<text x="48" y="670" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">A successful login supplies the Bearer token. A rejected request returns an error at its check.</text>
+<polyline points="48,695 1352,695" fill="none" stroke="#c1ccd6" stroke-width="1" stroke-linejoin="round"/>
+<text x="48" y="727" fill="#213248" font-size="16" font-weight="700" text-anchor="start">Legend</text>
+<polyline points="143,722 172,722" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)"/>
+<text x="184" y="727" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">Request or response step</text>
+<polyline points="478,722 507,722" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<text x="519" y="727" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">Database access</text>
+<rect x="793" y="714" width="29" height="16" rx="3" fill="#f5f7fa" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="834" y="727" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">SQLite data store</text>
+</svg>

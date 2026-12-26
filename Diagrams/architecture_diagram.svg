@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-labelledby="title description" font-family="Arial, sans-serif">
+<title id="title">System deployment architecture</title>
+<desc id="description">Student and administrator use an API client. V1 receives HTTP on loopback port 5000. V2 receives HTTPS on loopback port 5443. Both versions are designed to use the project's SQLite dataset. The secured version also writes a local security log.</desc>
+<defs><marker id="slate-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 8,4 0,8" fill="#465b70"/></marker><marker id="slate-start" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="8,0 0,4 8,8" fill="#465b70"/></marker><marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 8,4 0,8" fill="#17675f"/></marker><marker id="green-start" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="8,0 0,4 8,8" fill="#17675f"/></marker></defs>
+<rect x="0" y="0" width="1400" height="700" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="48" y="48" fill="#244b69" font-size="16" font-weight="700" text-anchor="start">APIRON M2  /  FIGURE 1</text>
+<text x="48" y="90" fill="#213248" font-size="36" font-weight="700" text-anchor="start">System deployment architecture</text>
+<text x="48" y="119" fill="#465b70" font-size="19" font-weight="400" text-anchor="start">Student records prototype running locally in two Flask versions</text>
+<polyline points="48,141 1352,141" fill="none" stroke="#c1ccd6" stroke-width="1" stroke-linejoin="round"/>
+<text x="48" y="178" fill="#244b69" font-size="17" font-weight="700" text-anchor="start">USERS AND CLIENT</text>
+<text x="475" y="178" fill="#244b69" font-size="17" font-weight="700" text-anchor="start">FLASK REST API</text>
+<text x="1057" y="178" fill="#244b69" font-size="17" font-weight="700" text-anchor="start">LOCAL STORAGE</text>
+<polyline points="340,272 475,272" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<polyline points="340,449 475,449" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" marker-end="url(#green-end)" marker-start="url(#green-start)"/>
+<polyline points="895,272 1057,272" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<polyline points="895,449 1057,449" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<polyline points="895,529 1057,529" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" marker-end="url(#green-end)"/>
+<text x="407" y="249" fill="#465b70" font-size="16" font-weight="600" text-anchor="middle">HTTP :5000</text>
+<text x="407" y="426" fill="#17675f" font-size="16" font-weight="600" text-anchor="middle">HTTPS :5443</text>
+<text x="977" y="249" fill="#465b70" font-size="16" font-weight="600" text-anchor="middle">SQL access</text>
+<text x="977" y="426" fill="#465b70" font-size="16" font-weight="600" text-anchor="middle">SQL access</text>
+<text x="977" y="509" fill="#17675f" font-size="16" font-weight="600" text-anchor="middle">Events</text>
+<rect x="48" y="211" width="292" height="333" rx="10" fill="#f5f7fa" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="67" y="247" fill="#213248" font-size="24" font-weight="700" text-anchor="start">Student and admin</text>
+<text x="67" y="282" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Student profile and records</text>
+<text x="67" y="309" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Search and admin actions</text>
+<polyline points="67,336 321,336" fill="none" stroke="#c1ccd6" stroke-width="1" stroke-linejoin="round"/>
+<text x="67" y="373" fill="#213248" font-size="23" font-weight="700" text-anchor="start">API client</text>
+<text x="67" y="408" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Postman or curl</text>
+<text x="67" y="435" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Sends requests, reads JSON</text>
+<text x="67" y="462" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Saves the Bearer token</text>
+<rect x="475" y="211" width="420" height="130" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="493" y="244" fill="#213248" font-size="23" font-weight="700" text-anchor="start">V1  |  Reference version</text>
+<text x="493" y="272" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">v1_vulnerable.py</text>
+<text x="493" y="297" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">127.0.0.1:5000 · Seven REST routes</text>
+<rect x="475" y="390" width="420" height="154" rx="10" fill="#eaf5f1" stroke="#a4c6bc" stroke-width="1.6"/>
+<text x="493" y="423" fill="#17675f" font-size="23" font-weight="700" text-anchor="start">V2  |  Secured version</text>
+<text x="493" y="451" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">v2_secured.py</text>
+<text x="493" y="476" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">127.0.0.1:5443 · Same seven routes</text>
+<text x="493" y="501" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">TLS, JWT, access checks and logging</text>
+<rect x="1057" y="211" width="295" height="254" rx="10" fill="#f5f7fa" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="1075" y="244" fill="#213248" font-size="23" font-weight="700" text-anchor="start">SQLite database</text>
+<text x="1075" y="272" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">DB/LMS.db</text>
+<text x="1075" y="297" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">users</text>
+<text x="1075" y="322" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">students</text>
+<text x="1075" y="347" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">records</text>
+<text x="1075" y="372" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Synthetic project data</text>
+<rect x="1057" y="486" width="295" height="92" rx="10" fill="#f5f7fa" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="1075" y="519" fill="#213248" font-size="23" font-weight="700" text-anchor="start">Security log</text>
+<text x="1075" y="547" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">v2_security.log</text>
+<text x="48" y="614" fill="#465b70" font-size="17" font-weight="400" text-anchor="start">Both API versions use the database layout documented in M2.</text>
+<polyline points="48,639 1352,639" fill="none" stroke="#c1ccd6" stroke-width="1" stroke-linejoin="round"/>
+<text x="48" y="671" fill="#213248" font-size="16" font-weight="700" text-anchor="start">Legend</text>
+<polyline points="143,666 172,666" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<text x="184" y="671" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">Request and response / data access</text>
+<polyline points="537,666 566,666" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" marker-end="url(#green-end)"/>
+<text x="578" y="671" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">V2 connection or event output</text>
+<rect x="924" y="658" width="29" height="16" rx="3" fill="#f5f7fa" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="965" y="671" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">Local data store</text>
+</svg>

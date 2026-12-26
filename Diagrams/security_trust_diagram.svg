@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="806" viewBox="0 0 1400 806" role="img" aria-labelledby="title description" font-family="Arial, sans-serif">
+<title id="title">Security architecture and trust view</title>
+<desc id="description">HTTPS crosses the client-to-server trust boundary. V2 applies input validation, password hash verification, attempt limiting and signed JWT issuance at login. Protected requests verify the JWT and check role and ownership. Database queries bind parameters and selected security events go to a local log.</desc>
+<defs><marker id="slate-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 8,4 0,8" fill="#465b70"/></marker><marker id="slate-start" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="8,0 0,4 8,8" fill="#465b70"/></marker><marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 8,4 0,8" fill="#17675f"/></marker><marker id="green-start" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="8,0 0,4 8,8" fill="#17675f"/></marker></defs>
+<rect x="0" y="0" width="1400" height="806" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="48" y="48" fill="#244b69" font-size="16" font-weight="700" text-anchor="start">APIRON M2  /  FIGURE 3</text>
+<text x="48" y="90" fill="#213248" font-size="36" font-weight="700" text-anchor="start">Security architecture and trust view</text>
+<text x="48" y="119" fill="#465b70" font-size="19" font-weight="400" text-anchor="start">Where V2 applies the six security controls from M1</text>
+<polyline points="48,141 1352,141" fill="none" stroke="#c1ccd6" stroke-width="1" stroke-linejoin="round"/>
+<rect x="345" y="173" width="1007" height="511" rx="15" fill="#f5faf8" stroke="#17675f" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="366" y="205" fill="#17675f" font-size="17" font-weight="700" text-anchor="start">V2 SERVER AND LOCAL STORAGE</text>
+<text x="48" y="274" fill="#244b69" font-size="16" font-weight="600" text-anchor="start">CLIENT SIDE</text>
+<rect x="48" y="301" width="222" height="149" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="66" y="334" fill="#213248" font-size="23" font-weight="700" text-anchor="start">Student / admin</text>
+<text x="66" y="362" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">API client</text>
+<text x="66" y="387" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Login or Bearer request</text>
+<text x="66" y="412" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">JSON response</text>
+<polyline points="270,376 366,376" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" marker-end="url(#green-end)" marker-start="url(#green-start)"/>
+<polyline points="366,305 366,477" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="366,305 400,305" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" marker-end="url(#green-end)"/>
+<polyline points="366,477 400,477" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" marker-end="url(#green-end)"/>
+<text x="308" y="345" fill="#17675f" font-size="16" font-weight="600" text-anchor="middle">HTTPS</text>
+<text x="308" y="407" fill="#17675f" font-size="16" font-weight="600" text-anchor="middle">SEC-05</text>
+<text x="48" y="488" fill="#465b70" font-size="17" font-weight="400" text-anchor="start">TLS at the Flask endpoint</text>
+<text x="48" y="512" fill="#465b70" font-size="17" font-weight="400" text-anchor="start">127.0.0.1:5443</text>
+<polyline points="868,294 914,294 914,477 868,477" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="914,379 1042,379" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" marker-end="url(#green-end)" stroke-dasharray="5 5"/>
+<text x="978" y="358" fill="#17675f" font-size="16" font-weight="600" text-anchor="middle">Audit events</text>
+<polyline points="868,615 1042,615" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<text x="955" y="597" fill="#465b70" font-size="16" font-weight="600" text-anchor="middle">Bound SQL</text>
+<rect x="400" y="223" width="468" height="142" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="418" y="256" fill="#213248" font-size="23" font-weight="700" text-anchor="start">Login and token issue</text>
+<text x="418" y="284" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">SEC-03  Validate login input</text>
+<text x="418" y="309" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">SEC-04  Check password hash and login limit</text>
+<text x="418" y="334" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">SEC-04  Sign JWT with 30-minute expiry</text>
+<rect x="400" y="393" width="468" height="167" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="418" y="426" fill="#213248" font-size="23" font-weight="700" text-anchor="start">Protected routes</text>
+<text x="418" y="454" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">SEC-04  Verify JWT signature and expiry</text>
+<text x="418" y="479" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">SEC-02  Read role and enforce admin access</text>
+<text x="418" y="504" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">SEC-01  Check student record ownership</text>
+<text x="418" y="529" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">SEC-03  Validate search input</text>
+<rect x="400" y="580" width="468" height="78" rx="10" fill="#ffffff" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="418" y="613" fill="#213248" font-size="23" font-weight="700" text-anchor="start">SEC-03  SQL access</text>
+<text x="418" y="641" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Bind values for login and protected routes</text>
+<rect x="1042" y="310" width="283" height="125" rx="10" fill="#eaf5f1" stroke="#a4c6bc" stroke-width="1.6"/>
+<text x="1060" y="343" fill="#17675f" font-size="23" font-weight="700" text-anchor="start">SEC-06  Security log</text>
+<text x="1060" y="371" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">v2_security.log</text>
+<text x="1060" y="396" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Login, access, admin events</text>
+<rect x="1042" y="551" width="283" height="107" rx="10" fill="#f5f7fa" stroke="#c1ccd6" stroke-width="1.6"/>
+<text x="1060" y="584" fill="#213248" font-size="23" font-weight="700" text-anchor="start">SQLite database</text>
+<text x="1060" y="612" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Password hashes</text>
+<text x="1060" y="637" fill="#465b70" font-size="18" font-weight="400" text-anchor="start">Profiles and academic records</text>
+<text x="48" y="722" fill="#465b70" font-size="17" font-weight="400" text-anchor="start">SEC-01 through SEC-06 match the security requirements listed in the M2 report.</text>
+<polyline points="48,746 1352,746" fill="none" stroke="#c1ccd6" stroke-width="1" stroke-linejoin="round"/>
+<text x="48" y="778" fill="#213248" font-size="16" font-weight="700" text-anchor="start">Legend</text>
+<rect x="143" y="765" width="29" height="16" rx="3" fill="none" stroke="#17675f" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="184" y="778" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">Trust boundary</text>
+<polyline points="455,773 484,773" fill="none" stroke="#465b70" stroke-width="2" stroke-linejoin="round" marker-end="url(#slate-end)" marker-start="url(#slate-start)"/>
+<text x="496" y="778" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">API or database traffic</text>
+<polyline points="815,773 844,773" fill="none" stroke="#17675f" stroke-width="2" stroke-linejoin="round" marker-end="url(#green-end)" stroke-dasharray="5 5"/>
+<text x="856" y="778" fill="#465b70" font-size="16" font-weight="400" text-anchor="start">Audit event</text>
+</svg>
